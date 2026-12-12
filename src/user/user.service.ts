@@ -51,12 +51,7 @@ export class UserService {
       user.email = createUserDto.email;
       user.gender = createUserDto.gender;
       user.age = createUserDto.age;
-      user.password = createUserDto.password;
-      const strained_user = {
-        ...new_user_stored,
-        password: undefined,
-      };
-      return { token: token, user: strained_user };
+      return { token: token, user };
     }
   }
 
@@ -264,10 +259,10 @@ export class UserService {
       where: { email: email },
     });
     if (exists) {
-      exists.name = name!;
-      exists.age = age!;
-      exists.gender = gender!;
-      exists.username = username!;
+      exists.name = name || exists.name;
+      exists.age = age || exists.age;
+      exists.gender = gender || exists.gender;
+      exists.username = username || exists.username;
 
       await this.data.manager.save(User, exists);
       return 'Successfully Updated!';
@@ -278,7 +273,7 @@ export class UserService {
 
   /**
    * Confirmation of the client's data or their existence must be done first
-   * before using this route for new password change
+   * before using this endpoint for new password change
    **/
   async updatePass({
     email,
@@ -306,11 +301,10 @@ export class UserService {
       where: { email: email },
     });
     if (exists) {
-      return this.data.manager.remove(User, exists);
+      return await this.data.manager.remove(User, exists);
     }
   }
 }
-
 
 // Correct query display with relation joined
 // const user = await this.userRepository

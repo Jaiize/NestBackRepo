@@ -25,7 +25,7 @@ export class CommentService {
     return await this.commentRepo.save(comment);
   }
 
-  // Too heavy: Gets all comments with replies, however no count on likes or dislikes
+  // Too heavy: Gets all comments with replies, however, no count on likes or dislikes
   async getCommentsByUser(userId: string) {
     // Not using raw
     const { entities } = await this.commentRepo

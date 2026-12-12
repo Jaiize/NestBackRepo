@@ -23,7 +23,9 @@ export class CommentReact {
   @PrimaryGeneratedColumn()
   id!: number;
 
-  @ManyToOne(() => User, (user) => user.commentlikes, { onDelete: 'CASCADE' })
+  @ManyToOne(() => User, (user) => user.commentreactions, {
+    onDelete: 'CASCADE',
+  })
   @JoinColumn({ name: 'user_who_reacted' })
   user!: User;
 

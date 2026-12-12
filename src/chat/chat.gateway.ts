@@ -70,7 +70,7 @@ export class ChatGateway {
         };
 
         client.emit('welcome', {
-          Message: 'Connected to Chat-socket endpoint',
+          message: `Welcome ${(client.data as WsUser).username}, you're connected to Chat-socket endpoint`,
           user: (client.data as WsUser).username,
         });
         return {
@@ -128,14 +128,14 @@ export class ChatGateway {
     const fetchedUser = await this.chatService.joinRoom(payload);
 
     this.server.to(roomId).emit('newbie', {
-      message: `${fetchedUser?.username} has joined the room ${roomId}`,
+      message: `${fetchedUser?.username} has joined room ${roomId}`,
       userId: user.id,
       roomId,
       clientId: client.id,
     });
 
     return {
-      message: `${user?.username} has joined the room ${roomId}`,
+      message: `${user?.username} has joined room ${roomId}`,
       userId: user.id,
       roomId,
       clientId: client.id,
@@ -169,7 +169,7 @@ export class ChatGateway {
     ];
   }
 
-  @SubscribeMessage('findOneChat')
+  @SubscribeMessage('findOneChat4one')
   findOne(@MessageBody() data: { roomId: string; userId: string }) {
     return this.chatService.findChatsForUser(data);
   }

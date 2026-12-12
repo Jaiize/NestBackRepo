@@ -95,7 +95,7 @@ export class CommentReactService {
         'userReaction',
       )
       .setParameters({
-        userId: userId,
+        userId,
         like: ReactionType.LIKE,
         dislike: ReactionType.DISLIKE,
       })
@@ -107,6 +107,7 @@ export class CommentReactService {
       .addGroupBy('user.name')
       .orderBy('comment.createdAt', 'DESC')
       .getRawAndEntities();
+
     if (entities.length < 1 || raw.length < 1) {
       throw new NotFoundException('No comment and reaction made to this post!');
     }
@@ -126,7 +127,10 @@ export class CommentReactService {
     }));
   }
 
-  // To get replies to a top-tier comment with likes, dislikes and the current user's reaction
+  /**
+   * Think this supposed to seek for the comment ID <----------------------------------------------------------------
+   * To get replies to a top-tier comment with likes, dislikes and the current user's reaction
+   *  */ 
   async getRepliesWithReactions(parentId: number, userId: string) {
     const { entities, raw } = await this.commentRepo
       .createQueryBuilder('comment')
@@ -208,7 +212,7 @@ export class CommentReactService {
     }));
   }
 
-  // Subquey one: using select, from => To get posts with reactions
+  // Subquery one: using select, from => To get comments with reactions
   async subQueryOne(roomId: number, userId: string) {
     const { entities, raw } = await this.commentRepo
       .createQueryBuilder('comment')
@@ -263,7 +267,7 @@ export class CommentReactService {
     }));
   }
 
-  // Subquery two: using FILTER, From, MAX(CASE WHEN THEN ELSE END) => To get posts with reactions
+  // Subquery two: using FILTER, From, MAX(CASE WHEN THEN ELSE END) => To get comments with reactions
   async subQueryTwo(roomId: number, userId: string) {
     const { entities, raw } = await this.commentRepo
       .createQueryBuilder('comment')

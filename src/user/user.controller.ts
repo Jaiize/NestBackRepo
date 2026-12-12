@@ -39,19 +39,19 @@ export class UserController {
   @UseGuards(PoliciesGuard)
   @CheckPolicies(new PolicyManage())
   @Get()
-  toFindAllUsers() {
-    return this.userService.findAll();
+  async toFindAllUsers(): Promise<User[]> {
+    return await this.userService.findAll();
   }
 
   @ApiProperty({ example: '4exgd-5f6r3-d8v3', description: 'UUID' })
-  @Get('getOne/:uuid')
-  toFindOneUuid(@Param('uuid') uuid: string) {
-    return this.userService.findOneByUuid(uuid);
+  @Get('getone/:uuid')
+  async toFindOneUuid(@Param('uuid') uuid: string): Promise<User> {
+    return await this.userService.findOneByUuid(uuid);
   }
 
   @Get(':info')
-  toFindOneForOutput(@Param('info') info: string) {
-    return this.userService.findOneWithQuery(info);
+  async toFindOneForOutput(@Param('info') info: string): Promise<User> {
+    return await this.userService.findOneWithQuery(info);
   }
 
   @Post('follow')
@@ -78,8 +78,8 @@ export class UserController {
   @UseGuards(PoliciesGuard)
   @CheckPolicies(new PolicyManage())
   @Patch()
-  toUpdate(@Body() find: User) {
-    return this.userService.update(find);
+  async toUpdate(@Body() find: User): Promise<string | undefined> {
+    return await this.userService.update(find);
   }
 
   /**
@@ -90,14 +90,14 @@ export class UserController {
    */
   @Public()
   @Patch('auth/password/alt')
-  toUpdatePass(@Body() change: ChangePass) {
-    return this.userService.updatePass(change);
+  async toUpdatePass(@Body() change: ChangePass): Promise<string | undefined> {
+    return await this.userService.updatePass(change);
   }
 
   @UseGuards(PoliciesGuard)
   @CheckPolicies(new PolicyManage())
   @Delete()
-  toRemove(@Body() email: string) {
-    return this.userService.remove(email);
+  async toRemove(@Body() email: string): Promise<User | undefined> {
+    return await this.userService.remove(email);
   }
 }

@@ -67,13 +67,13 @@ export class User {
   comments!: CommentUser[];
 
   @OneToMany(() => CommentReact, (commentReact) => commentReact.user)
-  commentlikes!: CommentReact[];
+  commentreactions!: CommentReact[];
 
   @OneToMany(() => Room, (room) => room.user, { cascade: true })
   rooms!: Room[];
 
   @OneToMany(() => PostReact, (postReact) => postReact.user)
-  postlikes!: PostReact[];
+  postreactions!: PostReact[];
 
   @OneToMany(() => Chat, (chat) => chat.user)
   chats!: Chat[];
@@ -97,6 +97,9 @@ export class User {
   refreshToken!: string;
 }
 
+/**
+ * For ManyToMany follows in an entity
+ */
 //  @VirtualColumn({
 //     query: (alias) =>
 //       `SELECT COUNT(*) FROM user_follow WHERE user_follow.user_id = ${alias}.id`,
@@ -106,5 +109,20 @@ export class User {
 //   @VirtualColumn({
 //     query: (alias) =>
 //       `SELECT COUNT(*) FROM user_follow WHERE user_follow.follower_id = ${alias}.id`,
+//   })
+//   followingCount!: number;
+
+/**
+ * For Separate entity
+ */
+//  @VirtualColumn({
+//     query: (alias) =>
+//       `SELECT COUNT(*) FROM follow WHERE follow."followingId" = ${alias}.id`,
+//   })
+//   followersCount!: number;
+
+//   @VirtualColumn({
+//     query: (alias) =>
+//       `SELECT COUNT(*) FROM follow WHERE follow."followerId" = ${alias}.id`,
 //   })
 //   followingCount!: number;

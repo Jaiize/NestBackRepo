@@ -1,6 +1,9 @@
 export interface ConfigEnv {
   secret: string;
   refsecret: string;
+  redis_url: string;
+  upstash_redis_url: string;
+  upstash_redis_token: string;
   salt: number;
   database: {
     port: number;
@@ -13,6 +16,9 @@ export interface ConfigEnv {
 
 const config = (): ConfigEnv => ({
   secret: process.env.SECRET_KEY!,
+  upstash_redis_token: process.env.UPSTASH_REDIS_REST_TOKEN!,
+  upstash_redis_url: process.env.UPSTASH_REDIS_REST_URL!,
+  redis_url: process.env.REDIS_URL!,
   refsecret: process.env.REF_SECRET_KEY!,
   salt: parseInt(process.env.SALT!),
   database: {
@@ -24,4 +30,4 @@ const config = (): ConfigEnv => ({
   },
 });
 
-export default config
+export default config;

@@ -20,6 +20,22 @@ export class CustomConfiguration {
     );
   }
 
+  get redisUrl() {
+    return this.configService.get<ConfigEnv['redis_url']>('redis_url');
+  }
+
+  get upstashRedisUrl() {
+    return this.configService.get<ConfigEnv['upstash_redis_url']>(
+      'upstash_redis_url',
+    );
+  }
+
+  get upstashRedisToken() {
+    return this.configService.get<ConfigEnv['upstash_redis_token']>(
+      'upstash_redis_token',
+    );
+  }
+
   get dataPort() {
     return this.configService.get<ConfigEnv['database']['port']>(
       'database.port',

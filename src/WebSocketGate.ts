@@ -55,6 +55,7 @@ export class WebSocketGate implements OnGatewayConnection, OnGatewayDisconnect {
       if (payload) {
         const user = await this.userServ.findOneInternally(payload.user);
 
+        // client.data['user'] = {}
         client.data = {
           id: user.id,
           username: user.username,
@@ -65,7 +66,7 @@ export class WebSocketGate implements OnGatewayConnection, OnGatewayDisconnect {
         };
 
         client.emit('welcome', {
-          Message: 'Connected to Hotel-enventory application',
+          message: 'Connected to Hotel-enventory application',
           user: (client.data as WsUser).username,
         });
         return {
@@ -100,7 +101,7 @@ export class WebSocketGate implements OnGatewayConnection, OnGatewayDisconnect {
           minute: '2-digit',
         }),
       };
-    }, 1e10); // Reason: In progress
+    }, 1e3); // Reason: In progress
   }*/
 
   @SubscribeMessage('users')
