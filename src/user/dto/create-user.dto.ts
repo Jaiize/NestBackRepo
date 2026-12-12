@@ -19,7 +19,7 @@ export class CreateUserDto {
   })
   @IsString()
   @IsNotEmpty()
-  @MinLength(9, { message: 'Name cannot be less than nine characters!' })
+  @MinLength(5, { message: 'Full name cannot be less than five characters!' })
   name!: string;
 
   @ApiProperty({
@@ -66,7 +66,7 @@ export class CreateUserDto {
     },
     {
       message:
-        'Password too weak. Password should be minimum of 8 Characters, one digit, two lowerCase, one upperCase',
+        'Password too weak. Password should be minimum of 8 Characters in total, one digit, two lowerCase, one upperCase',
     },
   )
   password!: string;

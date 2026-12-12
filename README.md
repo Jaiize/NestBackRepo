@@ -25,6 +25,19 @@ REST + GraphQL API for a hotel application built with NestJS
 - Chat rooms and DM via WebSockets (Socket.IO)
 - Role-based access control
 - ExceptionFilter, GqlExceptionFilter, and WebSocketExceptFilter
+- Migration
+
+
+## Tech Stack
+**Framework**: NestJS
+**API**: RESTful + GraphQL + WebSockets, 
+**Auth**: Passport, cookieParser, jsonwebtoken,   
+**ORM**: TypeORM
+**Image and file Handling**: AWS-S3
+**Database**: PostgreSQL (from Neon)
+**Documentation**: Swagger
+**Others**: class-transformer, class-validation, Express, Redis
+
 
 
 ## Project setup

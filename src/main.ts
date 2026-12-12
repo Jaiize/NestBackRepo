@@ -5,12 +5,28 @@ import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { BadRequestException, ValidationPipe } from '@nestjs/common';
 import cookieParser from 'cookie-parser';
 import { IoAdapter } from '@nestjs/platform-socket.io';
+// import { RedisClientType } from 'redis';
+// import { REDIS_PUBCLIENT, REDIS_SUBCLIENT } from 'Redis/redis.module';
+// import { RedisIoAdapter } from 'Redis/RedisAdapter'; 
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
+  // Global Module level
+  // const pub: RedisClientType = app.get(REDIS_PUBCLIENT);
+  // const sub: RedisClientType = app.get(REDIS_SUBCLIENT);
+  // app.useWebSocketAdapter(new RedisIoAdapter(app, pub, sub));
+
   app.useWebSocketAdapter(new IoAdapter(app));
-  app.enableCors();
+
+  app.enableCors({
+    origin: '*',
+    credentials: true,
+    // exposedHeaders: ['Authorization'],
+  });
+
+  app.useGlobalFilters(new ErrorFilter());
+
 
   app.use(cookieParser());
   const config = new DocumentBuilder()
@@ -29,13 +45,6 @@ async function bootstrap() {
   const doc = SwaggerModule.createDocument(app, config);
   SwaggerModule.setup('api', app, doc);
 
-  app.useGlobalFilters(new ErrorFilter());
-
-  app.enableCors({
-    origin: '*',
-    credentials: true
-    // exposedHeaders: ['Authorization'],
-  });
 
   app.useGlobalPipes(
     new ValidationPipe({

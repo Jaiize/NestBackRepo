@@ -12,7 +12,7 @@ import { S3Client } from '@aws-sdk/client-s3';
     FileService,
     S3Client,
     {
-      provide: S3Client,
+      provide: S3Client, // Wrong
       useFactory: () => {
         return new S3Client({
           region: 'my_region_here',

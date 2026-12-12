@@ -32,7 +32,7 @@ export class TokenController {
   @Post('token')
   async toRefresh(
     @Req() req: Request,
-    @Res({ passthrough: true }) res: Response, // passthrough for when res.json() or res.send() is not used, even return will be ignored
+    @Res({ passthrough: true }) res: Response, // passthrough for when res.json() or res.send() is not used otherwise even return will be ignored
   ) {
     const refreshToken = req.cookies.refresh_token as string;
 
@@ -53,7 +53,7 @@ export class TokenController {
 
     if (!isValid)
       throw new BadRequestException(
-        'Expired token, please navigate to the login endpoint!',
+        'Expired token, please navigate to the login route!',
       );
 
     const access_token = this.tokenServ.generateCookieToken(user.email);
