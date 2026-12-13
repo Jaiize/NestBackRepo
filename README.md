@@ -10,7 +10,7 @@ REST + GraphQL API for a hotel application built with NestJS
 **Framework**: NestJs, Node.js, TypeScript
 **Database**: PostgreSQL + TypeORM
 **Auth**: Passport.js, JWT, bcrypt
-**Other**: GraphQlL, WebSockets, Swagger
+**Other**: GraphQL, WebSockets, Swagger
 
 ## Features
 - User auth with JWT + refresh tokens
