@@ -1,8 +1,5 @@
 import { DataSource } from 'typeorm';
+import { getDBOptions } from './dbOptions';
 
-export default new DataSource({
-  type: 'postgres',
-  url: process.env.DIRECT_URL,
-  entities: [__dirname + '/**/*.entity{.ts,.js}'],
-  migrations: [__dirname + '/migrations/*{.ts,.js}'],
-});
+
+export default new DataSource(getDBOptions(String(process.env.DIRECT_URL)));

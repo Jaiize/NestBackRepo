@@ -11,6 +11,8 @@ export interface ConfigEnv {
     password: string;
     name: string;
     host: string;
+    direct_url: string;
+    database_url: string;
   };
 }
 
@@ -26,6 +28,8 @@ const config = (): ConfigEnv => ({
     host: process.env.DB_HOST!,
     port: parseInt(process.env.DB_PORT!),
     username: process.env.DB_USER!,
+    direct_url: process.env.DIRECT_URL!,
+    database_url: process.env.DATABASE_URL!,
     password: process.env.DB_CODE!,
   },
 });
