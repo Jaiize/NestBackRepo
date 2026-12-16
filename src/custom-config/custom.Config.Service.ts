@@ -54,6 +54,18 @@ export class CustomConfiguration {
     );
   }
 
+  get dbUrl() {
+    return this.configService.get<ConfigEnv['database']['database_url']>(
+      'database.database_url',
+    );
+  }
+
+  get directUrl() {
+    return this.configService.get<ConfigEnv['database']['direct_url']>(
+      'database.direct_url',
+    );
+  }
+
   get dataHost() {
     return this.configService.get<ConfigEnv['database']['host']>(
       'database.host',
