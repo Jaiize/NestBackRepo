@@ -2,6 +2,7 @@ import { Global, Module } from '@nestjs/common';
 import { createClient, RedisClientType } from 'redis';
 import { CustomConfiguration } from 'src/custom-config/custom.Config.Service';
 import { RedisService } from './redis.service';
+import { KeyGeneratorService } from './key-generator.service';
 
 export const REDIS_PUBCLIENT = 'REDIS_PUB';
 export const REDIS_SUBCLIENT = 'REDIS_SUB';
@@ -34,6 +35,7 @@ export const REDIS_SUBCLIENT = 'REDIS_SUB';
       },
     },
     RedisService,
+    KeyGeneratorService,
   ],
   exports: [REDIS_PUBCLIENT, REDIS_SUBCLIENT],
 })

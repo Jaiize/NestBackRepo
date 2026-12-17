@@ -47,6 +47,9 @@ export class User {
   @Column({ type: 'varchar' })
   password!: string;
 
+  @Column({ type: 'varchar', default: 1, nullable: false })
+  version!: string;
+
   @OneToMany(() => Follower, (follow) => follow.followingUser)
   followers!: Follower[];
 
