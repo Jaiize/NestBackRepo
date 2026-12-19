@@ -1,0 +1,2 @@
+export const REDIS_PUBCLIENT = 'REDIS_PUB';
+export const REDIS_SUBCLIENT = 'REDIS_SUB';
