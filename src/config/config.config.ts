@@ -1,5 +1,8 @@
 export interface ConfigEnv {
   secret: string;
+  s3_region: string;
+  s3_accessKeyId: string;
+  s3_secretAccessKey: string;
   refsecret: string;
   redis_url: string;
   upstash_redis_url: string;
@@ -17,6 +20,9 @@ export interface ConfigEnv {
 }
 
 const config = (): ConfigEnv => ({
+  s3_region: process.env.S3_REGION!,
+  s3_accessKeyId: process.env.S3_ACCESSKEYID!,
+  s3_secretAccessKey: process.env.S3_SECRETACCESSKEY!,
   secret: process.env.SECRET_KEY!,
   upstash_redis_token: process.env.UPSTASH_REDIS_REST_TOKEN!,
   upstash_redis_url: process.env.UPSTASH_REDIS_REST_URL!,
