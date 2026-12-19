@@ -268,7 +268,19 @@ export class UserService {
 
       await this.data.manager.save(User, exists);
       // await this.redis.set(key.highWatermarkKey, exists.version)
-      // await this.redis.eval(``)
+      // const hw = `user:${exists.id}:high_watermark`
+      // const dataKey = `user:${exists.id}:data`
+      // await this.redis.eval(`
+      //   local hw = redis.call('GET', KEYS[1]) or 0
+      //   if tonumber(ARGV[1]) > tonumber(hw) then
+      //     redis.call('SET', KEYS[1], ARGV[1]) 
+      //     redis.call('DEL', KEYS[2])
+      //     return 1
+      //   end
+      //   return 0
+      //   `,
+      //   { keys: [hw, dataKey], arguments: [exists.version.toString()] },
+      // );
       return 'Successfully Updated!';
     } else {
       return undefined;

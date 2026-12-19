@@ -53,8 +53,11 @@ export class RedisService implements OnApplicationShutdown {
     }
   }
 
-  async eval(lua: string){
-    return await this.pubClient.eval(lua);
+  async eval(
+    lua: string,
+    options: { keys: (string | Buffer)[]; arguments: (string | Buffer)[] },
+  ) {
+    return await this.pubClient.eval(lua, options);
   }
 
   async hSet(key: string, value: Record<string, string>): Promise<void> {
@@ -106,7 +109,6 @@ export class RedisService implements OnApplicationShutdown {
     // Might not be supported by upstash and other Redis-storage companies
     // await this.pubClient.json.set('user:1', '$', { name: 'John Doe', age: 20 });
     // await this.pubClient.json.get('user:1', { path: '$.name' });
-
     // await this.pubClient.expire(key, Date.now() + 10 * 60); // EX in 10 mins (in secs)
     // await this.pubClient.pExpire(key, 5000); // PX in 5 secs
     // await this.pubClient.expireAt(key, timestamp); // EXAT in mins

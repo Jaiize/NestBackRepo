@@ -1,54 +1,19 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { CreateFileDto } from './dto/create-file.dto';
-import { InjectRepository } from '@nestjs/typeorm';
-import { FileEntity } from './entities/file.entity';
-import { Repository } from 'typeorm';
-import { GetObjectCommand, PutObjectCommand } from '@aws-sdk/client-s3';
-import { s3Client } from 'src/S3Config';
+import { S3Service } from 'src/s3/s3.service';
 import { diskStorage } from 'multer';
 // import { Multer } from 'multer';
 
 @Injectable()
 export class FileService {
-  constructor(
-    @InjectRepository(FileEntity)
-    private readonly fileRepo: Repository<FileEntity>,
-  ) {}
+  constructor(private readonly s3: S3Service) {}
 
   async upload(file: Express.Multer.File, createFile: CreateFileDto) {
-    const s3Key = `${crypto.randomUUID().replace(/([-])/g, '0')}-${file.originalname}`;
-
-    const params = {
-      Bucket: 'My_AWS_bucket_here',
-      Key: s3Key,
-      Body: file.buffer,
-      // ACL: 'public-read'
-    };
-
-    await s3Client.send(new PutObjectCommand(params));
-    const fileEntity = new FileEntity();
-    fileEntity.user = createFile.user;
-    fileEntity.fileName = createFile.fileName || file.originalname;
-    fileEntity.type = createFile.type || file.mimetype;
-    fileEntity.s3Key = s3Key;
-    return await this.fileRepo.save(fileEntity);
+    return await this.s3.upload(file, createFile);
   }
 
   async download(file: string) {
-    const fileExrtd = await this.fileRepo.findOne({
-      where: [{ fileName: file }, { id: file }, { s3Key: file }],
-    });
-
-    if (fileExrtd) {
-      const params = {
-        Bucket: 'My_AWS_bucket_here',
-        Key: fileExrtd.s3Key,
-      };
-
-      return await s3Client.send(new GetObjectCommand(params));
-    } else {
-      throw new NotFoundException('File not found!');
-    }
+    return await this.s3.download(file);
   }
 
   // uploadMulti(multi: Express.Request) {

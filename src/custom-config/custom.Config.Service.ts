@@ -10,6 +10,22 @@ export class CustomConfiguration {
     return this.configService.get<ConfigEnv['secret']>('secret');
   }
 
+  get s3AcccessKeyId() {
+    return this.configService.get<ConfigEnv['s3_accessKeyId']>(
+      's3_accessKeyId',
+    );
+  }
+
+  get s3Region() {
+    return this.configService.get<ConfigEnv['s3_region']>('s3_region');
+  }
+
+  get s3SecretAccessKey() {
+    return this.configService.get<ConfigEnv['s3_secretAccessKey']>(
+      's3_secretAccessKey',
+    );
+  }
+
   get refSecretKey() {
     return this.configService.get<ConfigEnv['refsecret']>('refsecret');
   }
