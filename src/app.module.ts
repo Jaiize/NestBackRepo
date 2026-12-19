@@ -23,6 +23,7 @@ import configuration from './config/config.config';
 import { WebSocketModule } from './web-socket/web-socket.module';
 import { ChatModule } from './chat/chat.module';
 import { getDBOptions } from './dbOptions';
+// import { RedisModule } from 'Redis/redis.module';
 
 @Module({
   imports: [
@@ -49,6 +50,7 @@ import { getDBOptions } from './dbOptions';
     CustomConfigModule,
     WebSocketModule,
     ChatModule,
+    // RedisModule
   ],
   controllers: [AppController],
   providers: [

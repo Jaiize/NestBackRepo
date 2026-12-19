@@ -5,7 +5,7 @@ import {
   OnApplicationShutdown,
 } from '@nestjs/common';
 import { RedisClientType } from 'redis';
-import { REDIS_PUBCLIENT, REDIS_SUBCLIENT } from './redis.module';
+import { REDIS_PUBCLIENT, REDIS_SUBCLIENT } from './redis.constant';
 
 @Injectable()
 export class RedisService implements OnApplicationShutdown {
@@ -20,8 +20,16 @@ export class RedisService implements OnApplicationShutdown {
     return await this.pubClient.incr(key);
   }
 
+  async decrement(key: string): Promise<number> {
+    return await this.pubClient.decr(key);
+  }
+
   async incrementBy(key: string, step: number): Promise<number> {
     return await this.pubClient.incrBy(key, step);
+  }
+
+  async decrementBy(key: string, step: number): Promise<number> {
+    return await this.pubClient.decrBy(key, step);
   }
 
   async hIncrBy(key: string, field: string, step: number): Promise<number> {
@@ -45,12 +53,20 @@ export class RedisService implements OnApplicationShutdown {
     }
   }
 
+  async eval(lua: string){
+    return await this.pubClient.eval(lua);
+  }
+
   async hSet(key: string, value: Record<string, string>): Promise<void> {
     // const strainedValue = new Map();
     // Object.entries(value).map(([k, v]) => strainedValue.set(k, v.toString()));
 
     await this.pubClient.hSet(key, value);
     // await this.pubClient.hSet(key, strainedValue);
+  }
+
+  async del(key: string): Promise<number> {
+    return await this.pubClient.del(key);
   }
 
   async hSetBy<val extends string>(

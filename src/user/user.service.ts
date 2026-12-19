@@ -12,6 +12,7 @@ import { ChangePass } from 'src/login.details';
 import { Follower } from './entities/follower.entity';
 import { TokenService } from 'src/token/token.service';
 import { CustomConfiguration } from 'src/custom-config/custom.Config.Service';
+// import { RedisService } from 'Redis/redis.service';
 
 export interface Follow {
   followerId: string;
@@ -24,6 +25,7 @@ export class UserService {
     private readonly tokenServ: TokenService,
     private configServ: CustomConfiguration,
     private data: DataSource,
+    // private redis: RedisService,
   ) {}
 
   async register(createUserDto: CreateUserDto) {
@@ -265,6 +267,8 @@ export class UserService {
       exists.username = username || exists.username;
 
       await this.data.manager.save(User, exists);
+      // await this.redis.set(key.highWatermarkKey, exists.version)
+      // await this.redis.eval(``)
       return 'Successfully Updated!';
     } else {
       return undefined;
