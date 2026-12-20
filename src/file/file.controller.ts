@@ -5,6 +5,7 @@ import {
   Body,
   Param,
   Res,
+  StreamableFile,
   // Patch,
   // Param,
   // Delete,
@@ -14,8 +15,8 @@ import { CreateFileDto } from './dto/create-file.dto';
 import { UploadedFile, UseInterceptors } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { Response } from 'express';
-import { Readable } from 'stream';
 import { diskStorage } from 'multer';
+import { Readable } from 'stream';
 
 @Controller('api/files')
 export class FileController {
@@ -47,19 +48,30 @@ export class FileController {
   @Get(':file')
   async toDownload(@Param('file') file: string, @Res() res: Response) {
     const result = this.fileService.download(file);
-    const contentType = await result.then((b) => b.ContentType);
-    res.set('Content-Disposition', `attachment: filename="${file}"`);
+
+    // const contentType = await result.then((b) => b.ContentType);
+    // const body = await result.then((b) => b.Body);
     // res.set('Content-Type', 'application/octet-stream'); // For text file
-    res.set('Content-Type', contentType); // For file
     /**
      * Not tested yet!
      */
-    const body = await result.then((b) => b.Body);
-    const stream = body as Readable;
-    const chunks: Buffer[] = []
-    for await (const chunk of stream){
-      chunks.push(chunk)
-    }
-    res.json(Buffer.concat(chunks))
+    // const streams = Body as AsyncIterable<Uint8Array>;
+    // const chunks: Buffer[] = []
+    // for await (const chunk of streams){
+    //   chunks.push(Buffer.from(chunk))
+    // }
+    // res.json(Buffer.concat(chunks))
+
+    const { ContentType, Body, ContentLength } = await result;
+    res.set('Content-Disposition', `attachment: filename="${file}"`);
+    res.set('Content-Type', ContentType); 
+    res.set('Content-Length', String(ContentLength)); 
+    const readStream = Body as Readable;
+    // return new StreamableFile(readStream, {
+    //   type: 'application/pdf',
+    //   length: ContentLength,
+    //   disposition: `attachment; filename="${file}"`
+    // });
+    readStream.pipe(res);
   }
 }
