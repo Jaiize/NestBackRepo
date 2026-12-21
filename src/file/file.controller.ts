@@ -48,6 +48,7 @@ export class FileController {
   @Get(':file')
   async toDownload(@Param('file') file: string, @Res() res: Response) {
     const result = this.fileService.download(file);
+    const { ContentType, Body, ContentLength } = await result;
 
     // const contentType = await result.then((b) => b.ContentType);
     // const body = await result.then((b) => b.Body);
@@ -60,9 +61,13 @@ export class FileController {
     // for await (const chunk of streams){
     //   chunks.push(Buffer.from(chunk))
     // }
-    // res.json(Buffer.concat(chunks))
+    // const fullFile = Buffer.concat(chunks)
+    // return new StreamableFile(fullFile, {
+    //   type: 'application/pdf',
+    //   length: ContentLength,
+    //   disposition: `attachment; filename="${file}"`
+    // });
 
-    const { ContentType, Body, ContentLength } = await result;
     res.set('Content-Disposition', `attachment: filename="${file}"`);
     res.set('Content-Type', ContentType); 
     res.set('Content-Length', String(ContentLength)); 
